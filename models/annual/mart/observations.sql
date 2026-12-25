@@ -5,5 +5,5 @@ select
     o.value,
     s.source_url
 from {{ ref('stg_observations') }} o
-join {{ ref('stg_sources') }} s using (indicator, country_code)
+join {{ ref('stg_series') }} s using (indicator, country_code)
 order by o.indicator, o.country_code, o.year

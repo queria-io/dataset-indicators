@@ -37,15 +37,15 @@ columns:
       ja: 単位（日本語）
       en: Unit in Japanese
     description:
-      ja: "値の単位。自国通貨のときは、通貨が sources の currency_code にある"
-      en: "Unit of the values. When it is 自国通貨 (local currency), see currency_code in sources"
+      ja: "値の単位。自国通貨のときは、通貨が series の currency_code にある"
+      en: "Unit of the values. When it is 自国通貨 (local currency), see currency_code in series"
   - name: unit_en
     title:
       ja: 単位（英語）
       en: Unit in English
     description:
-      ja: "値の単位。local currency のときは、通貨が sources の currency_code にある"
-      en: "Unit of the values. When it is local currency, see currency_code in sources"
+      ja: "値の単位。local currency のときは、通貨が series の currency_code にある"
+      en: "Unit of the values. When it is local currency, see currency_code in series"
   - name: worldbank_id
     title:
       ja: 世界銀行の指標 ID

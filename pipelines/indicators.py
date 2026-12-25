@@ -16,7 +16,7 @@ from pathlib import Path
 import duckdb
 import yaml
 from babel import Locale
-from babel.numbers import get_territory_currencies
+from babel.numbers import get_currency_name, get_territory_currencies
 
 VOCABULARY = "https://github.com/queria-io/vocabulary"
 DATA = "https://data.queria.io/datasets/queria"
@@ -64,25 +64,28 @@ def indicator_row(i: dict, commit: str) -> dict:
     }
 
 
-def source_row(i: dict, s: dict) -> dict:
-    tables = tables_in(s["sql"])
+def series_row(i: dict, s: dict) -> dict:
+    currency = get_territory_currencies(s["area"])[0] if i["unit"]["en"] == LOCAL_CURRENCY else None
+    languages = ("ja", "en")
     return {
         "indicator": i["name"],
         "country_code": s["area"],
-        **{f"country_name_{language}": Locale(language).territories[s["area"]] for language in ("ja", "en")},
+        **{f"country_name_{l}": Locale(l).territories[s["area"]] for l in languages},
+        **{f"unit_{l}": get_currency_name(currency, locale=l) if currency else i["unit"][l] for l in languages},
+        "currency_code": currency,
         "is_comparable": s.get("comparable", True),
-        **{f"note_{language}": s["note"][language] for language in ("ja", "en")},
-        "currency_code": get_territory_currencies(s["area"])[0] if i["unit"]["en"] == LOCAL_CURRENCY else None,
-        "source_tables": tables,
-        "source_url": f"https://queria.io/datasets/queria/{tables[0].split('.')[0]}",
+        **{f"note_{l}": s["note"][l] for l in languages},
+        **{f"source_name_{l}": s["source"]["title"][l] for l in languages},
+        "source_url": s["source"]["url"],
+        "source_tables": tables_in(s["sql"]),
         "sql": s["sql"].strip(),
     }
 
 
-def values(con: duckdb.DuckDBPyConnection, source: dict) -> list[dict]:
-    rows = con.sql(f"SELECT year, value FROM ({source['sql']}) WHERE value IS NOT NULL").fetchall()
-    logging.info(f"{source['indicator']} {source['country_code']}: {len(rows)}")
-    return [{"indicator": source["indicator"], "country_code": source["country_code"], "year": year, "value": value} for year, value in rows]
+def values(con: duckdb.DuckDBPyConnection, series: dict) -> list[dict]:
+    rows = con.sql(f"SELECT year, value FROM ({series['sql']}) WHERE value IS NOT NULL").fetchall()
+    logging.info(f"{series['indicator']} {series['country_code']}: {len(rows)}")
+    return [{"indicator": series["indicator"], "country_code": series["country_code"], "year": year, "value": value} for year, value in rows]
 
 
 def write(path: Path, rows: list[dict]) -> None:
@@ -93,8 +96,8 @@ def fetch_all(data: Path) -> None:
     work = data / "work"
     work.mkdir(parents=True, exist_ok=True)
     indicators, commit = read_vocabulary(work)
-    sources = [source_row(i, s) for i in indicators for s in i["sources"]]
-    con = connect({t.split(".")[0] for s in sources for t in s["source_tables"]}, work)
-    write(data / "observations.ndjson", [row for s in sources for row in values(con, s)])
-    write(data / "sources.ndjson", sources)
+    series = [series_row(i, s) for i in indicators for s in i["sources"]]
+    con = connect({t.split(".")[0] for s in series for t in s["source_tables"]}, work)
+    write(data / "observations.ndjson", [row for s in series for row in values(con, s)])
+    write(data / "series.ndjson", series)
     write(data / "indicators.ndjson", [indicator_row(i, commit) for i in indicators])
