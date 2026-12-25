@@ -25,13 +25,14 @@ LOCAL_CURRENCY = "local currency"
 
 
 def read_vocabulary(work: Path) -> tuple[list[dict], str]:
-    """指標の一覧と、読んだコミット。"""
+    """国ごとの値がある指標の一覧と、読んだコミット。市区町村や会社の値だけの指標（sources が無い）は除く。"""
     clone = work / "vocabulary"
     shutil.rmtree(clone, ignore_errors=True)
     subprocess.run(["git", "clone", "--quiet", "--depth=1", VOCABULARY, clone], check=True)
     commit = subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
     files = sorted((clone / "indicators").glob("*.yml"))
-    return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files], commit
+    indicators = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
+    return [i for i in indicators if i.get("sources")], commit
 
 
 def tables_in(sql: str) -> list[str]:
