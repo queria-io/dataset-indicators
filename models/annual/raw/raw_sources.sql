@@ -1,1 +1,0 @@
-select * from read_json('data/sources.ndjson', format = 'newline_delimited', columns = {'indicator': 'VARCHAR', 'country_code': 'VARCHAR', 'country_name_ja': 'VARCHAR', 'country_name_en': 'VARCHAR', 'note_ja': 'VARCHAR', 'note_en': 'VARCHAR', 'currency_code': 'VARCHAR', 'source_url': 'VARCHAR', 'sql': 'VARCHAR', 'is_comparable': 'BOOLEAN', 'source_tables': 'VARCHAR[]'})

@@ -5,14 +5,14 @@ GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガ�
 | テーブル | 内容 |
 | --- | --- |
 | `annual.observations` | 指標×国×年の値 |
-| `annual.sources` | 指標と国の組ごとの、元の表と定義の違い |
+| `annual.series` | 国と指標の組ごとの、最新の値・年ごとの推移・単位・出典・定義の違い |
 | `annual.indicators` | 指標の題名・定義・単位 |
 
 指標の定義と、国ごとに値を取る SQL は [queria-io/vocabulary の indicators/](https://github.com/queria-io/vocabulary/tree/main/indicators) にあります。このデータセットは、その SQL を毎日実行した結果です。
 
 ## 出典と利用条件
 
-値は次の配布元の統計から取り、Queria が加工しています。指標と国ごとの元の表は `annual.sources` の `source_tables` にあります。
+値は次の配布元の統計から取り、Queria が加工しています。国と指標ごとの出典は `annual.series` の `source_name_ja` と `source_url` にあります。
 
 | 配布元 | 利用条件 |
 | --- | --- |
@@ -30,21 +30,26 @@ GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガ�
 ```sql
 SELECT o.year, s.country_name_ja, o.value
 FROM indicators.annual.observations o
-JOIN indicators.annual.sources s USING (indicator, country_code)
+JOIN indicators.annual.series s USING (indicator, country_code)
 WHERE o.indicator = 'unemployment_rate' AND s.is_comparable AND o.year >= 2000
 ORDER BY o.year, o.country_code;
+```
+
+米国の失業率の最新の値・推移・単位・出典を 1 行で取る:
+
+```sql
+SELECT title_ja, latest_year, latest_value, unit_ja, observations, source_name_ja, source_url
+FROM indicators.annual.series
+WHERE country_code = 'US' AND indicator = 'unemployment_rate';
 ```
 
 日本の指標ごとの最新の値と、定義の注意:
 
 ```sql
-SELECT i.title_ja, o.year, o.value, i.unit_ja, s.note_ja
-FROM indicators.annual.observations o
-JOIN indicators.annual.indicators i USING (indicator)
-JOIN indicators.annual.sources s USING (indicator, country_code)
-WHERE o.country_code = 'JP'
-QUALIFY o.year = max(o.year) OVER (PARTITION BY o.indicator)
-ORDER BY o.indicator;
+SELECT title_ja, latest_year, latest_value, unit_ja, note_ja
+FROM indicators.annual.series
+WHERE country_code = 'JP'
+ORDER BY indicator;
 ```
 
 名目 GDP の伸びを、2015 年を 100 とした指数で比べる:

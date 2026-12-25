@@ -6,14 +6,14 @@ description:
   ja: |-
     指標の、国ごと年ごとの値です。1 行が 1 指標の 1 か国の 1 年です。
 
-    - 単位は indicators、国ごとの定義の違いは sources にあります
+    - 単位と国ごとの定義の違いは series にあります
     - 金額（gdp_nominal・gdp_per_capita・exports）は自国通貨のままです。国どうしの大きさは比べられません。伸びを比べるときは、基準の年を 100 とした指数にしてください
     - 値は後から改定されます。この表は最新の公表の値だけを持ちます
     - 日本の総人口と 1 人あたりの名目 GDP は、値のある年がとびとびです
   en: |-
     Values of each indicator by country and year. One row is one year of one indicator for one country.
 
-    - See indicators for the unit and sources for differences in definition
+    - See series for the unit and differences in definition
     - Amounts of money (gdp_nominal, gdp_per_capita and exports) are in local currency, so levels cannot be compared across countries. To compare growth, turn them into an index with a base year
     - Values are revised later. The table holds only the latest release
     - Total population and GDP per capita of Japan have gaps between years
@@ -44,12 +44,12 @@ columns:
       ja: 値
       en: Value
     description:
-      ja: "単位は indicators の unit_ja"
-      en: "See unit_en in indicators for the unit"
+      ja: "単位は series の unit_ja"
+      en: "See unit_en in series for the unit"
   - name: source_url
     title:
       ja: 出典 URL
       en: Source URL
     description:
-      ja: "元のデータセットの Queria のページ"
-      en: "The page of the source dataset on Queria"
+      ja: "配布元のサイトの、統計のページ"
+      en: "The page of the statistic on the website of the publisher"
