@@ -1,0 +1,25 @@
+name: "indicators"
+version: "1.0.0"
+
+profile: "indicators"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  public_names: true
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  indicators:
+    +database: indicators
+    +materialized: table
+    annual:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

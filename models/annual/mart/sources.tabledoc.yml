@@ -1,0 +1,86 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 国ごとの出どころと定義の違い
+  en: Sources and definitions by country
+description:
+  ja: |-
+    指標と国の組ごとに、どの表から値を取ったかと、定義の違いを持ちます。1 行が 1 指標の 1 か国です。
+
+    - 国どうしを並べる前に note_ja を読んでください。対象の年齢や時点が国ごとに違う指標があります
+    - is_comparable が false の国は、定義の違いが大きく、同じ図に並べると誤解につながります
+    - 組み合わせの無い指標と国は、同じ定義の値が見つからなかったものです
+  en: |-
+    Which table each value comes from and how the definition differs, for each pair of indicator and country. One row is one indicator for one country.
+
+    - Read note_en before putting countries side by side. The ages covered or the reference date differ for some indicators
+    - When is_comparable is false, the definition differs too much to be shown on the same chart
+    - A pair that is missing has no value with the same definition
+primary_key: [indicator, country_code]
+columns:
+  - name: indicator
+    title:
+      ja: 指標
+      en: Indicator
+    description:
+      ja: "英語の名前。例は unemployment_rate（失業率）"
+      en: "English name, such as unemployment_rate"
+    dimension: categorical
+  - name: country_code
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: "ISO 3166-1 の alpha-2 コード。欧州連合の 27 か国の合計は EU"
+      en: "ISO 3166-1 alpha-2 code. EU is the total of the 27 member states of the European Union"
+    entity: country
+  - name: country_name_ja
+    title:
+      ja: 国名（日本語）
+      en: Country name in Japanese
+  - name: country_name_en
+    title:
+      ja: 国名（英語）
+      en: Country name in English
+  - name: is_comparable
+    title:
+      ja: ほかの国と比べられるか
+      en: Comparable with other countries
+    description:
+      ja: "定義の違いが大きい国は false"
+      en: "false when the definition differs too much from the other countries"
+  - name: note_ja
+    title:
+      ja: 定義の注意（日本語）
+      en: Notes in Japanese
+  - name: note_en
+    title:
+      ja: 定義の注意（英語）
+      en: Notes in English
+  - name: currency_code
+    title:
+      ja: 通貨コード
+      en: Currency code
+    description:
+      ja: "ISO 4217 のコード。単位が自国通貨の指標だけに入り、ほかは NULL"
+      en: "ISO 4217 code. Filled only for indicators in local currency, and NULL otherwise"
+  - name: source_tables
+    title:
+      ja: 元の表
+      en: Source tables
+    description:
+      ja: "値を取った Queria の表の名前の配列"
+      en: "Names of the tables on Queria that the values come from"
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: "元のデータセットの Queria のページ。配布元と利用条件が書いてある"
+      en: "The page of the source dataset on Queria, with its publisher and license"
+  - name: sql
+    title:
+      ja: 値を取る SQL
+      en: SQL
+    description:
+      ja: "元の表から year と value を返す SQL"
+      en: "Query that returns year and value from the source tables"
