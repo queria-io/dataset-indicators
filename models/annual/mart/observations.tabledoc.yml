@@ -7,14 +7,16 @@ description:
     指標の、国ごと年ごとの値です。1 行が 1 指標の 1 か国の 1 年です。
 
     - 単位と国ごとの定義の違いは series にあります
-    - 金額（gdp_nominal・gdp_per_capita・exports）は自国通貨のままです。国どうしの大きさは比べられません。伸びを比べるときは、基準の年を 100 とした指数にしてください
+    - 金額（gdp_nominal・gdp_per_capita・exports・imports）は自国通貨のままです。国どうしの大きさは比べられません。伸びを比べるときは、基準の年を 100 とした指数にしてください
+    - 賃金（average_annual_wage）と労働生産性（labor_productivity）は、物価の違いを除いたドルの値なので、国どうしの大きさを比べられます。実質住宅価格指数（real_house_price_index）は2015年を 100 とした指数で、価格の高さは比べられません
     - 値は後から改定されます。この表は最新の公表の値だけを持ちます
     - 日本の総人口と 1 人あたりの名目 GDP は、値のある年がとびとびです
   en: |-
     Values of each indicator by country and year. One row is one year of one indicator for one country.
 
     - See series for the unit and differences in definition
-    - Amounts of money (gdp_nominal, gdp_per_capita and exports) are in local currency, so levels cannot be compared across countries. To compare growth, turn them into an index with a base year
+    - Amounts of money (gdp_nominal, gdp_per_capita, exports and imports) are in local currency, so levels cannot be compared across countries. To compare growth, turn them into an index with a base year
+    - Wages (average_annual_wage) and labor productivity (labor_productivity) are in US dollars adjusted for price differences, so levels can be compared across countries. The real house price index (real_house_price_index) is 100 in 2015 and does not show which country is more expensive
     - Values are revised later. The table holds only the latest release
     - Total population and GDP per capita of Japan have gaps between years
 primary_key: [indicator, country_code, year]
