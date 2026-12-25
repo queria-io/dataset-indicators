@@ -5,17 +5,17 @@ title:
   en: Key indicators for comparing countries
 description:
   ja: |-
-    GDP・物価・貿易・失業率・賃金・住宅価格・所得の格差・人口・平均寿命・温室効果ガスの排出量など 30 の指標を、国ごと年ごとに 1 つの表にまとめたデータセットです。いまは日本・米国・英国・カナダ・ドイツ・フランス・イタリア・韓国・オーストラリア・EU（27 か国の合計）を収録しています。
+    GDP・物価・貿易・失業率・賃金・住宅価格・所得の格差・人口・平均寿命・温室効果ガスの排出量など 30 の指標を、国ごと年ごとに 1 つの表にまとめたデータセットです。いまは日本・米国・英国・カナダ・ドイツ・フランス・イタリア・韓国・オーストラリア・スウェーデン・EU（27 か国の合計）を収録しています。
 
     値は、各国の統計機関の表から取ります。同じ定義の表が無いときは、OECD・Eurostat・国際労働機関・国連の表から取ります。どの表から取ったかと、対象の年齢や時点などの定義の違いを、指標と国の組ごとに持ちます。上昇率・割合・1 人あたりの額の一部は、元の値から Queria が計算しています。
 
-    出典：OECD、Eurostat、英国国家統計局、カナダ統計局、米国労働統計局、米国経済分析局、内閣府「国民経済計算」、総務省統計局「消費者物価指数」「労働力調査」「人口推計」、国際労働機関「ILO modelled estimates」、国連「World Population Prospects」。Queria が加工したものです。Contains public sector information licensed under the Open Government Licence v3.0. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
+    出典：OECD、Eurostat、英国国家統計局、カナダ統計局、米国労働統計局、米国経済分析局、内閣府「国民経済計算」、総務省統計局「消費者物価指数」「労働力調査」「人口推計」、国際労働機関「ILO modelled estimates」、国連「World Population Prospects」。Queria が加工したものです。スウェーデンの一部の値は、スウェーデン統計局が CC0 で公開するデータから作っています。Contains public sector information licensed under the Open Government Licence v3.0. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
   en: |-
-    30 indicators such as GDP, inflation, trade, unemployment, wages, house prices, income inequality, population, life expectancy and greenhouse gas emissions, in one table by country and year. It currently covers Japan, the United States, the United Kingdom, Canada, Germany, France, Italy, South Korea, Australia and the European Union (total of the 27 member states).
+    30 indicators such as GDP, inflation, trade, unemployment, wages, house prices, income inequality, population, life expectancy and greenhouse gas emissions, in one table by country and year. It currently covers Japan, the United States, the United Kingdom, Canada, Germany, France, Italy, South Korea, Australia, Sweden and the European Union (total of the 27 member states).
 
     Values come from the tables of each national statistics office, or from the OECD, Eurostat, the ILO and the United Nations when there is no table with the same definition. Each pair of indicator and country records the table it came from and how the definition differs, such as the ages covered or the reference date. Queria computes some growth rates, shares and per capita amounts from the original values.
 
-    Source: OECD, Eurostat, UK Office for National Statistics, Statistics Canada, U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, Cabinet Office of Japan, Statistics Bureau of Japan, International Labour Organization (ILO modelled estimates), and United Nations World Population Prospects, processed by Queria. Contains public sector information licensed under the Open Government Licence v3.0. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
+    Source: OECD, Eurostat, UK Office for National Statistics, Statistics Canada, U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, Cabinet Office of Japan, Statistics Bureau of Japan, International Labour Organization (ILO modelled estimates), and United Nations World Population Prospects, processed by Queria. Some values for Sweden are based on data that Statistics Sweden publishes under CC0. Contains public sector information licensed under the Open Government Licence v3.0. Adapted from Statistics Canada. This does not constitute an endorsement by Statistics Canada of this product.
 topics:
   - 国際比較
   - 経済
@@ -72,6 +72,12 @@ licenses:
     commercial_use: true
     share_alike: false
     attribution_required: true
+  - id: cc0-1.0
+    title: CC0 1.0
+    url: https://creativecommons.org/publicdomain/zero/1.0/
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
   - id: cc-by-3.0-igo
     title: Creative Commons Attribution 3.0 IGO
     url: https://creativecommons.org/licenses/by/3.0/igo/
