@@ -1,0 +1,1 @@
+select * from read_json('data/indicators.ndjson', format = 'newline_delimited', columns = {'indicator': 'VARCHAR', 'title_ja': 'VARCHAR', 'title_en': 'VARCHAR', 'description_ja': 'VARCHAR', 'description_en': 'VARCHAR', 'unit_ja': 'VARCHAR', 'unit_en': 'VARCHAR', 'worldbank_id': 'VARCHAR', 'data_commons_id': 'VARCHAR', 'source_url': 'VARCHAR'})

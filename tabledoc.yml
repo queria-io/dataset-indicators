@@ -1,0 +1,77 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: indicators
+title:
+  ja: 国を比べるための主要な指標
+  en: Key indicators for comparing countries
+description:
+  ja: |-
+    GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガスの排出量など 20 の指標を、国ごと年ごとに 1 つの表にまとめたデータセットです。いまは日本・米国・英国・EU（27 か国の合計）を収録しています。
+
+    値は、各国の統計機関の表から取ります。同じ定義の表が無いときは、OECD・Eurostat・国連の表から取ります。どの表から取ったかと、対象の年齢や時点などの定義の違いを、指標と国の組ごとに持ちます。上昇率・割合・1 人あたりの額の一部は、元の値から Queria が計算しています。
+
+    出典：OECD、Eurostat、英国国家統計局、米国労働統計局、米国経済分析局、内閣府「国民経済計算」、総務省統計局「消費者物価指数」「労働力調査」「人口推計」、国連「World Population Prospects」。Queria が加工したものです。Contains public sector information licensed under the Open Government Licence v3.0.
+  en: |-
+    20 indicators such as GDP, inflation, unemployment, population, births, life expectancy and greenhouse gas emissions, in one table by country and year. It currently covers Japan, the United States, the United Kingdom and the European Union (total of the 27 member states).
+
+    Values come from the tables of each national statistics office, or from the OECD, Eurostat and the United Nations when there is no table with the same definition. Each pair of indicator and country records the table it came from and how the definition differs, such as the ages covered or the reference date. Queria computes some growth rates, shares and per capita amounts from the original values.
+
+    Source: OECD, Eurostat, UK Office for National Statistics, U.S. Bureau of Labor Statistics, U.S. Bureau of Economic Analysis, Cabinet Office of Japan, Statistics Bureau of Japan, and United Nations World Population Prospects, processed by Queria. Contains public sector information licensed under the Open Government Licence v3.0.
+topics:
+  - 国際比較
+  - 経済
+  - GDP
+  - 消費者物価
+  - 失業率
+  - 人口
+  - 出生率
+  - 平均寿命
+  - 温室効果ガス
+synonyms: [国別ランキング, 国際統計, 各国比較, country comparison, key indicators]
+language: ja
+spatial_coverage: [JP, US, GB, EU]
+
+licenses:
+  - id: oecd-terms
+    title: OECD Terms and Conditions
+    url: https://www.oecd.org/en/about/terms-conditions.html
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+  - id: eurostat-reuse
+    title: Eurostat copyright notice and free re-use of data
+    url: https://ec.europa.eu/eurostat/help/copyright-notice
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+  - id: ogl-uk-3.0
+    title: Open Government Licence v3.0
+    url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+  - id: us-public-domain
+    title: U.S. Public Domain
+    url: https://www.bls.gov/opub/copyright-information.htm
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
+  - JP-GOV-STD-2.0
+  - JP-PDL-1.0
+  - id: cc-by-3.0-igo
+    title: Creative Commons Attribution 3.0 IGO
+    url: https://creativecommons.org/licenses/by/3.0/igo/
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+
+sources:
+  - id: vocabulary
+    title: "queria-io/vocabulary: indicators"
+    url: https://github.com/queria-io/vocabulary/tree/main/indicators
+
+update_frequency: daily
+schemas:
+  - name: annual
+    title:
+      ja: 年の値
+      en: Annual values

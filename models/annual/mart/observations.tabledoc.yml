@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 国ごとの年の値
+  en: Annual values by country
+description:
+  ja: |-
+    指標の、国ごと年ごとの値です。1 行が 1 指標の 1 か国の 1 年です。
+
+    - 単位は indicators、国ごとの定義の違いは sources にあります
+    - 金額（gdp_nominal・gdp_per_capita・exports）は自国通貨のままです。国どうしの大きさは比べられません。伸びを比べるときは、基準の年を 100 とした指数にしてください
+    - 値は後から改定されます。この表は最新の公表の値だけを持ちます
+    - 日本の総人口と 1 人あたりの名目 GDP は、値のある年がとびとびです
+  en: |-
+    Values of each indicator by country and year. One row is one year of one indicator for one country.
+
+    - See indicators for the unit and sources for differences in definition
+    - Amounts of money (gdp_nominal, gdp_per_capita and exports) are in local currency, so levels cannot be compared across countries. To compare growth, turn them into an index with a base year
+    - Values are revised later. The table holds only the latest release
+    - Total population and GDP per capita of Japan have gaps between years
+primary_key: [indicator, country_code, year]
+columns:
+  - name: indicator
+    title:
+      ja: 指標
+      en: Indicator
+    description:
+      ja: "英語の名前。例は unemployment_rate（失業率）"
+      en: "English name, such as unemployment_rate"
+    dimension: categorical
+  - name: country_code
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: "ISO 3166-1 の alpha-2 コード。欧州連合の 27 か国の合計は EU"
+      en: "ISO 3166-1 alpha-2 code. EU is the total of the 27 member states of the European Union"
+    entity: country
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: value
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: "単位は indicators の unit_ja"
+      en: "See unit_en in indicators for the unit"
+  - name: source_url
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: "元のデータセットの Queria のページ"
+      en: "The page of the source dataset on Queria"

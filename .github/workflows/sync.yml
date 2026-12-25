@@ -1,0 +1,26 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 毎日 7 時 23 分 (JST)。元のデータセットの更新を取り込む。値が変わらない日は新しいバージョンを作らない
+  schedule:
+    - cron: "23 22 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: indicators
+      timeout_minutes: 60
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

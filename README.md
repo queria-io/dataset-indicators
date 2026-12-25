@@ -1,0 +1,57 @@
+# 国を比べるための主要な指標
+
+GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガスの排出量など 20 の指標を、国ごと年ごとに 1 つの表にまとめたデータセットです。日本・米国・英国・EU（27 か国の合計）を収録しています。
+
+| テーブル | 内容 |
+| --- | --- |
+| `annual.observations` | 指標×国×年の値 |
+| `annual.sources` | 指標と国の組ごとの、元の表と定義の違い |
+| `annual.indicators` | 指標の題名・定義・単位 |
+
+指標の定義と、国ごとに値を取る SQL は [queria-io/vocabulary の indicators/](https://github.com/queria-io/vocabulary/tree/main/indicators) にあります。このデータセットは、その SQL を毎日実行した結果です。
+
+## 出典と利用条件
+
+値は次の配布元の統計から取り、Queria が加工しています。指標と国ごとの元の表は `annual.sources` の `source_tables` にあります。
+
+| 配布元 | 利用条件 |
+| --- | --- |
+| OECD | [OECD Terms and Conditions](https://www.oecd.org/en/about/terms-conditions.html) |
+| Eurostat | [Eurostat copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice) |
+| 英国国家統計局 | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| 米国労働統計局・米国経済分析局 | パブリックドメイン |
+| 内閣府・総務省統計局 | 公共データ利用規約（第1.0版）・政府標準利用規約（第2.0版） |
+| 国連 World Population Prospects | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) |
+
+## 使い方
+
+失業率を国ごとに並べる:
+
+```sql
+SELECT o.year, s.country_name_ja, o.value
+FROM indicators.annual.observations o
+JOIN indicators.annual.sources s USING (indicator, country_code)
+WHERE o.indicator = 'unemployment_rate' AND s.is_comparable AND o.year >= 2000
+ORDER BY o.year, o.country_code;
+```
+
+日本の指標ごとの最新の値と、定義の注意:
+
+```sql
+SELECT i.title_ja, o.year, o.value, i.unit_ja, s.note_ja
+FROM indicators.annual.observations o
+JOIN indicators.annual.indicators i USING (indicator)
+JOIN indicators.annual.sources s USING (indicator, country_code)
+WHERE o.country_code = 'JP'
+QUALIFY o.year = max(o.year) OVER (PARTITION BY o.indicator)
+ORDER BY o.indicator;
+```
+
+名目 GDP の伸びを、2015 年を 100 とした指数で比べる:
+
+```sql
+SELECT country_code, year, 100 * value / max(value) FILTER (year = 2015) OVER (PARTITION BY country_code) AS index_2015
+FROM indicators.annual.observations
+WHERE indicator = 'gdp_nominal'
+ORDER BY country_code, year;
+```

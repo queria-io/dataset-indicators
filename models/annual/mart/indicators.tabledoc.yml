@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 指標の一覧
+  en: Indicators
+description:
+  ja: |-
+    指標の題名・定義・単位です。1 行が 1 指標です。
+  en: |-
+    Title, definition and unit of each indicator. One row is one indicator.
+primary_key: [indicator]
+columns:
+  - name: indicator
+    title:
+      ja: 指標
+      en: Indicator
+    description:
+      ja: "英語の名前。例は unemployment_rate（失業率）"
+      en: "English name, such as unemployment_rate"
+  - name: title_ja
+    title:
+      ja: 題名（日本語）
+      en: Title in Japanese
+  - name: title_en
+    title:
+      ja: 題名（英語）
+      en: Title in English
+  - name: description_ja
+    title:
+      ja: 定義（日本語）
+      en: Definition in Japanese
+  - name: description_en
+    title:
+      ja: 定義（英語）
+      en: Definition in English
+  - name: unit_ja
+    title:
+      ja: 単位（日本語）
+      en: Unit in Japanese
+    description:
+      ja: "値の単位。自国通貨のときは、通貨が sources の currency_code にある"
+      en: "Unit of the values. When it is 自国通貨 (local currency), see currency_code in sources"
+  - name: unit_en
+    title:
+      ja: 単位（英語）
+      en: Unit in English
+    description:
+      ja: "値の単位。local currency のときは、通貨が sources の currency_code にある"
+      en: "Unit of the values. When it is local currency, see currency_code in sources"
+  - name: worldbank_id
+    title:
+      ja: 世界銀行の指標 ID
+      en: World Bank indicator ID
+    description:
+      ja: "世界開発指標（WDI）の同じ指標の ID。同じ指標が無いときは NULL"
+      en: "ID of the same indicator in World Development Indicators. NULL when there is none"
+  - name: data_commons_id
+    title:
+      ja: Data Commons の変数 ID
+      en: Data Commons variable ID
+    description:
+      ja: "Data Commons の StatisticalVariable の ID。確かめていない指標は NULL"
+      en: "ID of the StatisticalVariable in Data Commons. NULL when it has not been checked"
+  - name: source_url
+    title:
+      ja: 定義の URL
+      en: Definition URL
+    description:
+      ja: "指標の定義と国ごとの SQL を書いたファイル"
+      en: "The file that holds the definition of the indicator and the SQL for each country"
