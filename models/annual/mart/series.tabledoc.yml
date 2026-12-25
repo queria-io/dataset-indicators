@@ -145,3 +145,20 @@ columns:
     description:
       ja: "元の表から year と value を返す SQL"
       en: "Query that returns year and value from the source tables"
+metrics:
+  - name: latest_value
+    expr: "any_value(latest_value)"
+annotations:
+  queria:
+    metrics:
+      latest_value:
+        title: {ja: 国ごとの指標の最新の値, en: Latest value of each indicator by country}
+        unit: {columns: {ja: unit_ja, en: unit_en}}
+        time: {column: latest_year}
+        by:
+          - {column: indicator, label: title_ja, vocabulary: indicators}
+          - {column: country_code, label: country_name_ja}
+        chart: [rank]
+        caveats:
+          ja: 時点は指標と国ごとに違います。定義がほかの国と大きく違う系列（is_comparable が false）は、同じ図に並べません。
+          en: The reference year differs by indicator and country. A series whose definition differs greatly from other countries (is_comparable is false) is not drawn on the same chart.
