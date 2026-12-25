@@ -25,7 +25,7 @@ LOCAL_CURRENCY = "local currency"
 
 
 def read_vocabulary(work: Path) -> tuple[list[dict], str]:
-    """国ごとの取り出し方（sources）がある指標の一覧と、読んだコミット。市区町村や会社の値だけの指標は読まない。"""
+    """国ごとの値がある指標の一覧と、読んだコミット。市区町村や会社の値だけの指標（sources が無い）は除く。"""
     clone = work / "vocabulary"
     shutil.rmtree(clone, ignore_errors=True)
     subprocess.run(["git", "clone", "--quiet", "--depth=1", VOCABULARY, clone], check=True)
