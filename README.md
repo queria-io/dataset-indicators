@@ -1,6 +1,6 @@
 # 国を比べるための主要な指標
 
-GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガスの排出量など 20 の指標を、国ごと年ごとに 1 つの表にまとめたデータセットです。日本・米国・英国・EU（27 か国の合計）を収録しています。
+GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガスの排出量など 20 の指標を、国ごと年ごとに 1 つの表にまとめたデータセットです。日本・米国・英国・カナダ・EU（27 か国の合計）を収録しています。
 
 | テーブル | 内容 |
 | --- | --- |
@@ -19,9 +19,12 @@ GDP・物価・失業率・人口・出生率・平均寿命・温室効果ガ�
 | OECD | [OECD Terms and Conditions](https://www.oecd.org/en/about/terms-conditions.html) |
 | Eurostat | [Eurostat copyright notice](https://ec.europa.eu/eurostat/help/copyright-notice) |
 | 英国国家統計局 | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| カナダ統計局 | [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence) |
 | 米国労働統計局・米国経済分析局 | パブリックドメイン |
 | 内閣府・総務省統計局 | 公共データ利用規約（第1.0版）・政府標準利用規約（第2.0版） |
 | 国連 World Population Prospects | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) |
+
+カナダ統計局の値を使うときは、次の文を示してください: Adapted from Statistics Canada, 統計表の題名, 公表日. This does not constitute an endorsement by Statistics Canada of this product.
 
 ## 使い方
 
