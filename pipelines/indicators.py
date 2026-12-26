@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import subprocess
+import textwrap
 import urllib.request
 from pathlib import Path
 
@@ -65,13 +66,24 @@ def indicator_row(i: dict, commit: str) -> dict:
     }
 
 
-def series_row(i: dict, s: dict) -> dict:
-    currency = get_territory_currencies(s["area"])[0] if i["unit"]["en"] == LOCAL_CURRENCY else None
+def areas_of(s: dict) -> list[str]:
+    """取り出し方が値を返す国。areas の SQL は、国の列（area）つきで多くの国の値を返す。"""
+    return s.get("areas") or [s["area"]]
+
+
+def country_sql(s: dict, area: str) -> str:
+    """1 つの国の year と value を返す SQL。"""
+    sql = s["sql"].strip()
+    return f"SELECT year, value\nFROM (\n{textwrap.indent(sql, '  ')}\n)\nWHERE area = '{area}'" if "areas" in s else sql
+
+
+def series_row(i: dict, s: dict, area: str) -> dict:
+    currency = get_territory_currencies(area)[0] if i["unit"]["en"] == LOCAL_CURRENCY else None
     languages = ("ja", "en")
     return {
         "indicator": i["name"],
-        "country_code": s["area"],
-        **{f"country_name_{l}": Locale(l).territories[s["area"]] for l in languages},
+        "country_code": area,
+        **{f"country_name_{l}": Locale(l).territories[area] for l in languages},
         **{f"unit_{l}": get_currency_name(currency, locale=l) if currency else i["unit"][l] for l in languages},
         "currency_code": currency,
         "is_comparable": s.get("comparable", True),
@@ -79,14 +91,17 @@ def series_row(i: dict, s: dict) -> dict:
         **{f"source_name_{l}": s["source"]["title"][l] for l in languages},
         "source_url": s["source"]["url"],
         "source_tables": tables_in(s["sql"]),
-        "sql": s["sql"].strip(),
+        "sql": country_sql(s, area),
     }
 
 
-def values(con: duckdb.DuckDBPyConnection, series: dict) -> list[dict]:
-    rows = con.sql(f"SELECT year, value FROM ({series['sql']}) WHERE value IS NOT NULL").fetchall()
-    logging.info(f"{series['indicator']} {series['country_code']}: {len(rows)}")
-    return [{"indicator": series["indicator"], "country_code": series["country_code"], "year": year, "value": value} for year, value in rows]
+def values(con: duckdb.DuckDBPyConnection, i: dict, s: dict) -> list[dict]:
+    """取り出し方を 1 回実行し、書いてある国の値だけを返す。"""
+    area = "area" if "areas" in s else f"'{s['area']}'"
+    fetched = con.sql(f"SELECT {area} AS area, year, value FROM ({s['sql']}) WHERE value IS NOT NULL").fetchall()
+    rows = [{"indicator": i["name"], "country_code": a, "year": year, "value": value} for a, year, value in fetched if a in areas_of(s)]
+    logging.info(f"{i['name']} {' '.join(areas_of(s))}: {len(rows)}")
+    return rows
 
 
 def write(path: Path, rows: list[dict]) -> None:
@@ -97,8 +112,9 @@ def fetch_all(data: Path) -> None:
     work = data / "work"
     work.mkdir(parents=True, exist_ok=True)
     indicators, commit = read_vocabulary(work)
-    series = [series_row(i, s) for i in indicators for s in i["sources"]]
+    sources = [(i, s) for i in indicators for s in i["sources"]]
+    series = [series_row(i, s, area) for i, s in sources for area in areas_of(s)]
     con = connect({t.split(".")[0] for s in series for t in s["source_tables"]}, work)
-    write(data / "observations.ndjson", [row for s in series for row in values(con, s)])
+    write(data / "observations.ndjson", [row for i, s in sources for row in values(con, i, s)])
     write(data / "series.ndjson", series)
     write(data / "indicators.ndjson", [indicator_row(i, commit) for i in indicators])
