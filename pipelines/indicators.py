@@ -8,8 +8,8 @@ import json
 import logging
 import os
 import re
-import shutil
 import subprocess
+import tempfile
 import textwrap
 import urllib.request
 from pathlib import Path
@@ -25,14 +25,16 @@ USER_AGENT = os.environ.get("QUERIA_USER_AGENT") or "queria-build"
 LOCAL_CURRENCY = "local currency"
 
 
-def read_vocabulary(work: Path) -> tuple[list[dict], str]:
-    """国ごとの値がある指標の一覧と、読んだコミット。市区町村や会社の値だけの指標（sources が無い）は除く。"""
-    clone = work / "vocabulary"
-    shutil.rmtree(clone, ignore_errors=True)
-    subprocess.run(["git", "clone", "--quiet", "--depth=1", VOCABULARY, clone], check=True)
-    commit = subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
-    files = sorted((clone / "indicators").glob("*.yml"))
-    indicators = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
+def read_vocabulary() -> tuple[list[dict], str]:
+    """国ごとの値がある指標の一覧と、読んだコミット。市区町村や会社の値だけの指標（sources が無い）は除く。
+
+    vocabulary も tabledoc.yml を持つので、リポジトリの中に置くとこのデータセットの説明として読まれる。外に取得し、読んだら消す。
+    """
+    with tempfile.TemporaryDirectory() as clone:
+        subprocess.run(["git", "clone", "--quiet", "--depth=1", VOCABULARY, clone], check=True)
+        commit = subprocess.run(["git", "-C", clone, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        files = sorted((Path(clone) / "indicators").glob("*.yml"))
+        indicators = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
     return [i for i in indicators if i.get("sources")], commit
 
 
@@ -112,7 +114,7 @@ def write(path: Path, rows: list[dict]) -> None:
 def fetch_all(data: Path) -> None:
     work = data / "work"
     work.mkdir(parents=True, exist_ok=True)
-    indicators, commit = read_vocabulary(work)
+    indicators, commit = read_vocabulary()
     sources = [(i, s) for i in indicators for s in i["sources"]]
     series = [series_row(i, s, area) for i, s in sources for area in areas_of(s)]
     con = connect({t.split(".")[0] for s in series for t in s["source_tables"]}, work)
