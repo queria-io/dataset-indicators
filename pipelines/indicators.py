@@ -98,8 +98,9 @@ def series_row(i: dict, s: dict, area: str) -> dict:
 def values(con: duckdb.DuckDBPyConnection, i: dict, s: dict) -> list[dict]:
     """取り出し方を 1 回実行し、書いてある国の値だけを返す。"""
     area = "area" if "areas" in s else f"'{s['area']}'"
-    fetched = con.sql(f"SELECT {area} AS area, year, value FROM ({s['sql']}) WHERE value IS NOT NULL").fetchall()
-    rows = [{"indicator": i["name"], "country_code": a, "year": year, "value": value} for a, year, value in fetched if a in areas_of(s)]
+    fetched = con.sql(f"SELECT {area} AS area, year, value FROM ({s['sql']})").fetchall()
+    # NULL は SQL の外で除く。WHERE に書くと結合の条件に入り、年だけの結合が先に動いて、1 つの SQL に 9 分かかることがある
+    rows = [{"indicator": i["name"], "country_code": a, "year": year, "value": value} for a, year, value in fetched if a in areas_of(s) and value is not None]
     logging.info(f"{i['name']} {' '.join(areas_of(s))}: {len(rows)}")
     return rows
 
