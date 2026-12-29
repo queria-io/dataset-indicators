@@ -28,7 +28,7 @@ LOCAL_CURRENCY = "local currency"
 def read_vocabulary() -> tuple[list[dict], str]:
     """国ごとの値がある指標の一覧と、読んだコミット。市区町村や会社の値だけの指標（sources が無い）は除く。
 
-    vocabulary も tabledoc.yml を持つので、リポジトリの中に置くとこのデータセットの説明として読まれる。外に取得し、読んだら消す。
+    リポジトリの外に取得し、読んだら消す。
     """
     with tempfile.TemporaryDirectory() as clone:
         subprocess.run(["git", "clone", "--quiet", "--depth=1", VOCABULARY, clone], check=True)
